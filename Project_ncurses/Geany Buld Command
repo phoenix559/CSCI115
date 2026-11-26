@@ -1,0 +1,1 @@
+g++ -g -Wall -Wextra -std=c++17 -I. -I"../Lab 11" main.cpp Map.cpp Animal.cpp AnimalCrossing.cpp "../Lab 11/Graph.cpp" "../Lab 11/List.cpp" "../Lab 11/PriorityQueue.cpp" -o "main"
