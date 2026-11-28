@@ -49,11 +49,11 @@ void Animal::set_cost_of_edges() {
 int Animal::terrain_index(char terrain) {
     if (terrain == '^')
         return 0;
-    else if (terrain == '.')
+    else if (terrain == ' ')
         return 1;
     else if (terrain == '"')
         return 2;
-    else if (terrain == ' ')
+    else if (terrain == '.')
         return 3;
     else if (terrain == '~')
         return 4;

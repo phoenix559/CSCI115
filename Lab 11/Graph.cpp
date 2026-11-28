@@ -300,8 +300,8 @@ std::pair<bool,int*> Graph::Dijkstra(int source_vertex, int destination_vertex)
 		}
 	}
 
-	std::cout << "\n[Version 2: Source " << source_vertex << " -> Destination " << destination_vertex << "]";
-	print_dijkstra_results(source_vertex, distance, predecessor);
+	//std::cout << "\n[Version 2: Source " << source_vertex << " -> Destination " << destination_vertex << "]";
+	//print_dijkstra_results(source_vertex, distance, predecessor);
 
 	delete[] distance;
 	//delete[] predecessor;

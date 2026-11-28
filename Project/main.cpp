@@ -51,5 +51,6 @@ int main() {
     //Update filename to address of map.
     std::string filename = "/home/phoenix559/CLionProjects/CSCI 115/Project/map1.txt";
     AnimalCrossing game = AnimalCrossing(filename);
+    game.game_loop();
     
 }

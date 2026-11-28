@@ -442,7 +442,7 @@ std::pair<int, int> AnimalCrossing::select_target_location() {
     for (int i = 0; i < animal_count; i++) {
         positions[i] = animals[i]->get_position();
     }
-    
+    // display option for animal selection
     for (int i = 0; i < animal_count; i++) {
         if (!has_moved[i]) {
             move_flag = "";
@@ -464,6 +464,12 @@ std::pair<int, int> AnimalCrossing::select_target_location() {
         is_valid = (animal_index >= 0 && animal_index < animal_count);
         if (!is_valid) {
             std::cerr << "Invalid entry. Choose a number between 1 and " << animal_count << std::endl;
+        }
+        if (has_moved[animal_index]) {
+            is_valid = false;
+            std::cerr << animals[animal_index]->get_name() << " at (" << animals[animal_index]->get_position().first << 
+                "," << animals[animal_index]->get_position().second << ") has already moved. Try a different animal " 
+                << std::endl;
         }
     }while (!is_valid);
     current_animal = animals[animal_index];
