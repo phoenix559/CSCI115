@@ -1,7 +1,3 @@
-//
-// Created by phoenix559 on 11/5/26.
-//
-
 #ifndef CSCI115_PRIORITY_QUEUE_H
 #define CSCI115_PRIORITY_QUEUE_H
 #include <climits>

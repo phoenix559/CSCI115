@@ -5,7 +5,11 @@
 #include "../Lab 11/Graph.h"
 #include "AnimalCrossing.h"
 #include "NcursesIO.h"
-#include <ncurses.h>
+#ifdef _WIN32
+         #include <curses.h>
+     #else
+         #include <ncurses.h>
+#endif
 
 void init_colors() {
     if (!has_colors()) {

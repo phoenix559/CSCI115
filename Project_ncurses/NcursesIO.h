@@ -2,7 +2,11 @@
 #ifndef PROJECT_NCURSES_NCURSESIO_H
 #define PROJECT_NCURSES_NCURSESIO_H
 
-#include <ncurses.h>
+#ifdef _WIN32
+         #include <curses.h>
+     #else
+         #include <ncurses.h>
+#endif
 #include <string>
 
 // =============================================================================

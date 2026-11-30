@@ -2,8 +2,7 @@
 #define CSCI115_MAP_H
 #include <string>
 #include "Animal.h"
-#include <ncurses.h>
-#include "NcursesIO.h"
+
 
 class Map {
 private:

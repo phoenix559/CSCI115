@@ -7,7 +7,11 @@
 #include "Map.h"
 #include "Animal.h"
 #include "../Lab 11/Graph.h"
-#include <ncurses.h>
+#ifdef _WIN32
+         #include <curses.h>
+     #else
+         #include <ncurses.h>
+#endif
 #include "NcursesIO.h"
 
 class AnimalCrossing {

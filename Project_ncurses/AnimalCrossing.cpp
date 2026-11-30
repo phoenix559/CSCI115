@@ -687,6 +687,17 @@ std::pair<int, int> AnimalCrossing::select_target_location() {
             info_r = info_r + 4;
             wgetch(map_info);
         }
+    	if (has_moved[animal_index]) {
+    		is_valid = false;
+    		reset_info_window();
+    		info_r = 2;
+    		print_error(map_info, info_r, info_c, animals[animal_index]->get_name() + " at (" + std::to_string(animals[animal_index]->get_position().first) + "," + std::to_string(animals[animal_index]->get_position().second) + ")");
+    		print_error(map_info, info_r + 1, info_c, "has already moved!");
+    		print_error(map_info, info_r + 2, info_c, "Choose a different animal.");
+    		print_error(map_info, info_r + 3, info_c, "Press any key to try again.");
+    		info_r = info_r + 4;
+    		wgetch(map_info);
+    	}
     }while (!is_valid);
     current_animal = animals[animal_index];
     
