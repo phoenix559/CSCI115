@@ -2,6 +2,7 @@
 #include <iostream>
 #include <ostream>
 
+
 void Animal::set_cost_of_edges() {
     
     // From Mountain            TO
@@ -57,11 +58,10 @@ int Animal::terrain_index(char terrain) {
         return -1;
 }
 
-Animal::Animal(char arg_type, std::string arg_name, int r, int c) {
-    type = arg_type;
-    name = arg_name;
-    position = {r,c};
-}
+Animal::Animal(char arg_type, std::string arg_name, int r, int c): 
+    type(arg_type), 
+    name(std::move(arg_name)), 
+    position{r,c} {}
 
 Animal::~Animal() {
 	delete [] impassable_terrain;
@@ -85,11 +85,9 @@ std::string Animal::get_name() const {
     return name;
 }
 
-void Animal::set_name(std::string arg_name) {
-    name = arg_name;
-}
+void Animal::set_name(std::string arg_name) {name = std::move(arg_name);}
 
-char * Animal::get_impassable_terrain() const {
+char* Animal::get_impassable_terrain() const {
     return impassable_terrain;
 }
 

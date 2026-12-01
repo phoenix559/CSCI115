@@ -24,7 +24,7 @@ public:
     Map(int row, int col, char* gird = nullptr);
     ~Map();
     bool load_map (const std::string &filename);
-    char terrain (int r, int c);
+    char get_tile_terrain (int r, int c);
     void update_character_locations(Animal* animal);
     //void display();
     void display(Animal** animals = nullptr, int num_animals = 0);

@@ -1,5 +1,6 @@
 #include "Map.h"
 #include <fstream>
+#include "NcursesIO.h"
 //#include <iostream>
 //#include <strings.h>
 
@@ -30,9 +31,6 @@ void Map::clear() {
     grid = nullptr;
 }
 
-//Map::Map(int row, int col, char *gird) {
-//}
-
 Map::~Map() {
     clear();
 }
@@ -43,16 +41,13 @@ bool Map::load_map(const std::string &filename) {
 
     // verify that the file opened.
     if (!file.is_open()) {
-
-        //std::cerr << "Error: Could not open file: " << filename << std::endl;
         load_error_code = 1; // could not open.
         return false;
     }
     // clear the map data if/when we code a "new map" option.
     clear();
-
     // Verify proper file formatting and determine/validate row and column dimensions
-    int c = col;
+    int c = 0;
     int r = 0;
     bool is_valid = true;
 
@@ -63,12 +58,9 @@ bool Map::load_map(const std::string &filename) {
             col = c;
         } else if (c == 0) {
 			load_error_code = 2; // empty line/file
-            //std::cerr << "Formatting error: empty line detected at row " << r << std::endl;
             is_valid = false;
         } else if (c != col) {
 			load_error_code = 3; // inconsistent row width
-            //std::cerr << "Formatting error: column length mismatch at row " << r << std::endl;
-            //std::cerr << "Expected column length: " << col << " Row " << r << " length: " << c << std::endl;
             is_valid = false;
         }
 
@@ -76,7 +68,6 @@ bool Map::load_map(const std::string &filename) {
         while (is_valid && i < c) {
             char ch = line[i];
             if (ch != '^' && ch != '.' && ch != '"' && ch != '~' && ch != ' ') {
-                //std::cerr << "Formatting error: invalid character '" << ch << "' detected at " << r << ", " << i << std::endl;
                 load_error_code = 4; //invalid terrain
                 is_valid = false;
             }
@@ -90,13 +81,13 @@ bool Map::load_map(const std::string &filename) {
 
     if (row == 0) {
         row = r;
-    } else if (is_valid && r != row) {
-        //std::cerr << "Formatting error: file row count (" << r << ") does not match expected row count of " << row << std::endl;
+    } 
+    else if (is_valid && r != row) {
         load_error_code = 5; // row count mismatch
         is_valid = false;
     }
 
-    if (!is_valid || r == 0 || col == 0) {
+    if (!is_valid || row == 0 || col == 0) {
         file.close();
         return false;
     }
@@ -122,13 +113,9 @@ bool Map::load_map(const std::string &filename) {
     return true;
 }
 
-char Map::terrain(int r, int c) {
+char Map::get_tile_terrain(int r, int c) {
     return grid[r * col + c];
 }
-
-void Map::update_character_locations(Animal* animal) {
-}
-
 
 void Map::display(WINDOW* map_inner, Animal** animals, int num_animals) {
     char animal_type = 0;
@@ -147,7 +134,7 @@ void Map::display(WINDOW* map_inner, Animal** animals, int num_animals) {
                     animal_type = animal->get_type();
                 }
             }
-        draw_map_cell(map_inner, r, c, terrain_type, animal_type);
+        draw_map_tile(map_inner, r, c, terrain_type, animal_type);
         }
     }
     wrefresh(map_inner);

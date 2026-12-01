@@ -124,7 +124,7 @@ int animal_to_index(char animal_type) {
     return index;
 }
 
-void draw_map_cell(WINDOW* map_inner, int r, int c, char terrain_char, char animal_type) {
+void draw_map_tile(WINDOW* map_inner, int r, int c, char terrain_char, char animal_type) {
     int screen_r = 1 + r;                                       // +1 offset skips the top border row (row 0) of map_inner.
     int screen_c = 1 + (c * TILE_CHAR_WIDTH);                   // +1 offset skips the left border col (col 0); *2 spaces tiles into squares.
     int terrain_index = terrain_to_index(terrain_char);                 // Maps terrain char to 0..4.

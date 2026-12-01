@@ -116,7 +116,7 @@ bool Map::load_map(const std::string &filename) {
     return true;
 }
 
-char Map::terrain(int r, int c) {
+char Map::get_tile_terrain(int r, int c) {
     return grid[r * col + c];
 }
 

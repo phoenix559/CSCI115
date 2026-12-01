@@ -177,7 +177,7 @@ bool AnimalCrossing::is_valid_spawn(Animal* current_animal, std::pair<int, int> 
         return false;
     }
 
-    tile_terrain = map->terrain(r, c);
+    tile_terrain = map->get_tile_terrain(r, c);
     size = current_animal->get_impassable_terrain_length();
     impassable_terrain = current_animal->get_impassable_terrain();
 
@@ -469,8 +469,8 @@ void AnimalCrossing::apply_animal_weights(int current_animal_index) {
             }
             // set terrain for u and v if v isn't occupied by other animal.
             if (!v_occupied) {
-                u_terrain = map->terrain(u_row,u_col);
-                v_terrain = map->terrain(v_row,v_col);
+                u_terrain = map->get_tile_terrain(u_row,u_col);
+                v_terrain = map->get_tile_terrain(v_row,v_col);
                 //get weight of edge u -> v
                 w = current_animal->get_cost_of_edge(u_terrain, v_terrain);
             }
