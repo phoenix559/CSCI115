@@ -65,7 +65,13 @@ EdgePriorityQueue::EdgePriorityQueue(int max_capacity, EdgeNode* arg_data):size(
 }
 
 EdgePriorityQueue::~EdgePriorityQueue() {
+	for (int i = 0; i < size; i++) {
+		delete data[i];
+	}
 	delete[] data;
+	data = nullptr;
+	size = 0;
+	capacity = 0;
 }
 void EdgePriorityQueue::enqueue(EdgeNode* edge) {
 	if (edge && data && size < capacity) {

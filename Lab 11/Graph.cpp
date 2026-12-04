@@ -452,3 +452,79 @@ void Graph::print_dijkstra_results(int source_vertex, int* distance, int* predec
 	}
 	std::cout << std::endl;
 }
+
+int Graph::find_set(int* set_array, int u) {
+    return (set_array[u] < 0) ?  u:  (set_array[u]=find_set(set_array, set_array[u]));
+    
+}
+
+void Graph::union_set(int * set_array, int u, int v) {
+    if (u < 0 || u >= num_vertices || v < 0 || v >= num_vertices || u == v) {return;}
+    if (set_array[u] <= set_array[v]) {
+        set_array[u] = set_array[u] + set_array[v];
+        set_array[v] = u;
+    }
+    else {
+        set_array[v] = set_array[v] + set_array[u];
+        set_array[u] = v;
+    }
+}
+
+EdgePriorityQueue* Graph::populate_edge_priority_queue() {
+    EdgePriorityQueue* ePQ = new EdgePriorityQueue((num_vertices * (num_vertices - 1)) / 2);
+    for (int u = 0; u < (num_vertices); u++) {
+        List* current_u_list = Pointing[u];
+        Node* current_v_node = current_u_list->get_head();
+        while (current_v_node) {
+            int v = current_v_node->get_vertex_id();
+            if (u < v){
+                int w = current_v_node->get_weight();
+                EdgeNode * edge = new EdgeNode(u, v, w);
+                ePQ->enqueue(edge);
+            }
+            current_v_node = current_v_node->get_next();
+        }
+    }
+    return ePQ;
+}
+int* Graph::generate_set_array() {
+    int * disjoint_set = new int[num_vertices];
+    for (int i = 0; i < num_vertices; i++) {
+        disjoint_set[i] = -1;
+    }
+    return disjoint_set;
+}
+void Graph::print_kruskal(EdgeNode* mst, int mst_count) {
+    for (int i = 0; i < mst_count; i++) {
+        std::cout << mst[i].u << "---" << mst[i].w << "---" << mst[i].v << std::endl;
+    }
+}
+
+void Graph::Kruskal() {
+    if (num_vertices <= 0) { return; } // guard vs empty g
+    int * disjoint_set = generate_set_array();
+    EdgeNode* mst = new EdgeNode[num_vertices - 1]{};
+    EdgePriorityQueue* ePQ = populate_edge_priority_queue();
+    int mst_count = 0;
+    int u = 0, v = 0, u_set = 0, v_set = 0;
+    EdgeNode* current_edge = nullptr;
+
+    while (!ePQ->is_empty() && mst_count < num_vertices - 1) {
+        current_edge = ePQ->dequeue();
+        u = current_edge->u;
+        v = current_edge->v;
+        u_set = find_set(disjoint_set, u);
+        v_set = find_set(disjoint_set, v);
+        if (v_set != u_set) {
+            mst[mst_count] = *current_edge;
+            mst_count++;
+            union_set(disjoint_set, u_set, v_set);
+        }
+        delete current_edge;
+    }
+
+    print_kruskal(mst, mst_count);
+    delete[] mst;
+    delete ePQ;
+    delete [] disjoint_set;
+}

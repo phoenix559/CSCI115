@@ -4,9 +4,9 @@
 // 1. Replacement for std::cout << text  -->  print_text(win, r, c, text)
 // =============================================================================
 void print_text(WINDOW* win, int r, int c, const std::string& text) {
-    int max_width = 0;                                          // Maximum characters that fit before the right window border.
+    int max_width = 0;                                          
 
-    if (win == nullptr) {                                       // Guards against null window pointers.
+    if (win == nullptr) {                                       
         return;
     }
 
